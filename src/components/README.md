@@ -65,7 +65,7 @@ import Notice from './components/slider/Notice.jsx'
 | `Main.jsx` (`/`) | 모바일_메인 (334:4481) + 데스크탑_메인 (334:5034) | TopBanner, MobileMenu, HeaderImage, HeaderMenu × 4, Divider, Notice, Notification, CardView, MemorialMessageCard, RelatedSites, Footer |
 | `Login.jsx` (`/login`) | 모바일_로그인화면 (334:4087) | HomeShortcut, TopBanner(compact, 로그인 버튼 없음), Breadcrumb, MobileLoginMethod × 2, RelatedSites, Footer |
 | `SearchResult.jsx` (`/search?q=&type=menu|post`) | 모바일_검색화면 A_1·A_2·B_1·B_2 | HomeShortcut, TopBanner, Breadcrumb, SearchTypeTab, SearchBox, SearchResultItem, Divider, RelatedSites, Footer |
-| `UsageGuide.jsx` (`/guide`, `/guide/bus`) | 모바일_시설/이용 · 시설/이용_지도확대(경내 안내 지도) · 모바일_버스운행 · 버스운행_지도확대 | HomeShortcut, TopBanner, Breadcrumb, GuideTab, Timetable, Divider, ImageZoomIcon, CloseIcon, RelatedSites, Footer |
+| `UsageGuide.jsx` (`/guide`, `/guide/bus`) | 모바일_시설/이용 · 모바일_버스운행 · 버스운행_지도확대 | HomeShortcut, TopBanner, Breadcrumb, GuideTab, Timetable, Divider, ImageZoomIcon, CloseIcon, RelatedSites, Footer |
 
 - 내부 화면 공통 배치는 `pages/InnerPage.css`
 - 메뉴(모바일_메뉴)·검색 창(모바일_검색화면)은 상단배너 버튼으로 열림 (`<dialog>` — 초점 가둠, Esc로 닫힘)

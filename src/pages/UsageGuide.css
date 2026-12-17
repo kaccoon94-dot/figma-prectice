@@ -265,18 +265,3 @@
     width: var(--size-2096);
   }
 }
-
-/* 시설/이용 지도확대 — 이미지 아래 24(블록 간격 20 + 4), 오른쪽 정렬, 좌우 16 (Figma 972:7838) */
-.usage-guide__facility-zoom {
-  display: flex;
-  justify-content: flex-end;
-  padding: var(--space-4) var(--space-16) 0;
-}
-
-@media (min-width: 1280px) {
-  .usage-guide__facility-zoom {
-    width: 100%;
-    max-width: var(--size-800);
-    margin: 0 auto;
-  }
-}

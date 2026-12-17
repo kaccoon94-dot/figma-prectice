@@ -37,7 +37,7 @@ Figma 파일 `국립대전현충원개선` (fileKey `JjCVeUo7AVTkKV2S1sc2uk`)에
 | `youtube-icon.png` | 유튜브아이콘 (132:5378) | 24px | `icon/YoutubeIcon` → `Footer` |
 | `facebook-icon.png` | 페이스북아이콘 (132:5383) | 24px | `icon/FacebookIcon` → `Footer` |
 | `ipin-icon.png` | 아이핀아이콘 (132:5397) | 20px | `icon/IpinIcon` → 로그인 화면 |
-| `image-zoom-icon.png` | 이미지확대아이콘 (흰색) | 20px | `icon/ImageZoomIcon` → 시설/이용 · 버스운행 '지도확대' |
+| `image-zoom-icon.png` | 이미지확대아이콘 (흰색) | 20px | `icon/ImageZoomIcon` → 버스운행 '지도확대' |
 | `clock-icon.png` | 시계아이콘 (132:5388) | 40px | `icon/ClockIcon` → `HeaderTimeGuide` |
 | `memorial-message-write-icon.png` | 추모참배글남기기아이콘 (132:5387) | 20px | `icon/MemorialMessageWriteIcon` → `HeaderMenu` (데스크탑) |
 | `volunteer-application-icon.png` | 봉사활동신청아이콘 (132:5384) | 20px | `icon/VolunteerApplicationIcon` → `HeaderMenu` (데스크탑) |
@@ -49,7 +49,7 @@ Figma 파일 `국립대전현충원개선` (fileKey `JjCVeUo7AVTkKV2S1sc2uk`)에
 | `header-image-01.jpg` | 헤더이미지 / 이미지01 | `HeaderImage` |
 | `header-image-02.jpg` | 헤더이미지 / 이미지02 (이미지02와 같은 파일) | `HeaderImage`, `Notice`, `Notification` |
 | `image-03.jpg` | 이미지03 | `NoticeNotification`, `Notice`, `Notification` |
-| `image-04.jpg` | 이미지04 | `Notification`, `pages/UsageGuide` (시설/이용 · 경내 안내 지도 확대) |
+| `image-04.jpg` | 이미지04 | `Notification` |
 | `korean-war-remains-joint-burial.jpg` | 6.25전사자 발굴유해 합동안장식 | `CardView` |
 | `chiefs-of-staff-memorial-tower-visit.jpg` | 제78주년 국군의 날 계기 육해공군참모총장 현충탑 참배 | `MediaNewsCard`, `CardView` |
 | `hospital-director-memorial-tower-visit.jpg` | 국군대전병원장 ○○○ 현충탑 참배 | `Notice`, `CardView` |
