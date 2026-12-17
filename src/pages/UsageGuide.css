@@ -127,6 +127,12 @@
   padding: var(--space-16);
 }
 
+/* 시설 안내 — 이용안내 제목 + 지도확대 (섹션에 이미 좌우 16이 있어 추가 여백 없음) */
+.usage-guide__head-row {
+  display: flex;
+  align-items: center;
+}
+
 /* 지도확대 버튼 — primary 배경, 흰 아이콘·글자 */
 .usage-guide__zoom-button {
   display: flex;

@@ -65,13 +65,17 @@ function FacilityContent() {
   return (
     <>
       <div className="usage-guide__image usage-guide__image--facility">
-        <img src={image04} alt="국립대전현충원 시설 안내도" />
+        <img src={image04} alt="국립대전현충원 시설 안내도 (아래 '지도확대'로 크게 볼 수 있음)" />
       </div>
 
       <section className="usage-guide__section" aria-labelledby="usage-guide-hours">
-        <h2 id="usage-guide-hours" className="usage-guide__heading">
-          국립대전현충원 이용안내
-        </h2>
+        {/* 이용안내 + 지도확대 */}
+        <div className="usage-guide__head-row">
+          <h2 id="usage-guide-hours" className="usage-guide__heading">
+            국립대전현충원 이용안내
+          </h2>
+          <MapZoom id="usage-guide-facility" src={image04} alt="국립대전현충원 시설 안내도 확대" title="이용 및 시설 안내" />
+        </div>
         <dl className="usage-guide__hours">
           {OPENING_HOURS.map(({ place, lines }) => (
             <div key={place}>
@@ -102,11 +106,16 @@ function FacilityContent() {
   )
 }
 
-function BusContent() {
+/**
+ * MapZoom — '지도확대' 버튼 + 화면 전체 확대 보기(dialog)
+ * 지도는 마우스·손가락으로 끌어서 이동합니다. (Figma「모바일_버스운행_지도확대」)
+ */
+function MapZoom({ id, src, alt, title }) {
   const dialogRef = useRef(null)
   const mapRef = useRef(null)
   const dragRef = useRef(null)
   const [zoomOpen, setZoomOpen] = useState(false)
+  const titleId = `${id}-zoom-title`
 
   /* 지도를 가운데로 — 지도 영역을 가로·세로 가운데까지 스크롤 */
   const centerMap = () => {
@@ -147,6 +156,40 @@ function BusContent() {
 
   return (
     <>
+      <button type="button" className="usage-guide__zoom-button" aria-haspopup="dialog" onClick={() => setZoomOpen(true)}>
+        <ImageZoomIcon />
+        <span className="usage-guide__zoom-label">지도확대</span>
+      </button>
+
+      {/* 지도확대 — 화면 전체 확대 보기, 지도는 손가락으로 밀어서 이동 */}
+      <dialog ref={dialogRef} className="usage-guide__zoom" aria-labelledby={titleId} onClose={() => setZoomOpen(false)}>
+        <div className="usage-guide__zoom-bar">
+          <h2 id={titleId} className="usage-guide__zoom-title">
+            {title}
+          </h2>
+          <button type="button" className="usage-guide__zoom-close" aria-label="지도 확대 닫기" onClick={() => setZoomOpen(false)}>
+            <CloseIcon className="usage-guide__zoom-close-icon" />
+          </button>
+        </div>
+        <div
+          ref={mapRef}
+          className="usage-guide__zoom-map"
+          onPointerDown={handlePointerDown}
+          onPointerMove={handlePointerMove}
+          onPointerUp={handlePointerUp}
+          onPointerCancel={handlePointerUp}
+        >
+          {/* 이미지가 늦게 불러와져도 다 그려진 뒤 다시 가운데로 */}
+          <img src={src} alt={alt} draggable={false} onLoad={centerMap} />
+        </div>
+      </dialog>
+    </>
+  )
+}
+
+function BusContent() {
+  return (
+    <>
       <div className="usage-guide__image usage-guide__image--bus">
         <img src={busRouteMap} alt="보훈모시미 셔틀버스 노선도 (아래 '지도확대'로 크게 볼 수 있음)" />
       </div>
@@ -154,15 +197,7 @@ function BusContent() {
       {/* 이용안내 + 지도확대 */}
       <div className="usage-guide__bus-head">
         <h2 className="usage-guide__heading">이용안내</h2>
-        <button
-          type="button"
-          className="usage-guide__zoom-button"
-          aria-haspopup="dialog"
-          onClick={() => setZoomOpen(true)}
-        >
-          <ImageZoomIcon />
-          <span className="usage-guide__zoom-label">지도확대</span>
-        </button>
+        <MapZoom id="usage-guide-bus" src={busRouteMap} alt="보훈모시미 셔틀버스 노선도 확대" title="버스 운행 안내" />
       </div>
       <ul className="usage-guide__bullets">
         {BUS_INFO.map((item) => (
@@ -185,29 +220,6 @@ function BusContent() {
           <li key={item}>{item}</li>
         ))}
       </ul>
-
-      {/* 모바일_버스운행_지도확대 — 화면 전체 확대 보기, 지도는 손가락으로 밀어서 이동 */}
-      <dialog ref={dialogRef} className="usage-guide__zoom" aria-labelledby="usage-guide-zoom-title" onClose={() => setZoomOpen(false)}>
-        <div className="usage-guide__zoom-bar">
-          <h2 id="usage-guide-zoom-title" className="usage-guide__zoom-title">
-            버스 운행 안내
-          </h2>
-          <button type="button" className="usage-guide__zoom-close" aria-label="지도 확대 닫기" onClick={() => setZoomOpen(false)}>
-            <CloseIcon className="usage-guide__zoom-close-icon" />
-          </button>
-        </div>
-        <div
-          ref={mapRef}
-          className="usage-guide__zoom-map"
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-        >
-          {/* 이미지가 늦게 불러와져도 다 그려진 뒤 다시 가운데로 */}
-          <img src={busRouteMap} alt="보훈모시미 셔틀버스 노선도 확대" draggable={false} onLoad={centerMap} />
-        </div>
-      </dialog>
     </>
   )
 }
