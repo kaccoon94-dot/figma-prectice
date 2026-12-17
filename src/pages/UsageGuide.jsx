@@ -61,11 +61,96 @@ const BUS_NOTICES = [
   '보훈모시미를 타고 현충원 내를 관람하실 수 있습니다.',
 ]
 
+/* 지도확대 버튼 — 시설/이용 · 버스운행 탭 공통 */
+function ZoomButton({ onClick }) {
+  return (
+    <button type="button" className="usage-guide__zoom-button" aria-haspopup="dialog" onClick={onClick}>
+      <ImageZoomIcon />
+      <span className="usage-guide__zoom-label">지도확대</span>
+    </button>
+  )
+}
+
+/* 지도확대 화면 — 화면 전체, 지도는 끌어서 이동, X 버튼으로 닫기 (시설/이용 · 버스운행 탭 공통) */
+function MapZoomDialog({ open, onClose, title, titleId, src, alt }) {
+  const dialogRef = useRef(null)
+  const mapRef = useRef(null)
+  const dragRef = useRef(null)
+
+  /* 지도를 가운데로 — 지도 영역을 가로·세로 가운데까지 스크롤 */
+  const centerMap = () => {
+    const map = mapRef.current
+    if (!map) return
+    map.scrollLeft = (map.scrollWidth - map.clientWidth) / 2
+    map.scrollTop = (map.scrollHeight - map.clientHeight) / 2
+  }
+
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+    if (open && !dialog.open) {
+      dialog.showModal()
+      centerMap()
+    }
+    if (!open && dialog.open) dialog.close()
+  }, [open])
+
+  /* 지도 끌어서 이동 — 마우스(클릭)·손가락(터치) 모두 같은 방식 */
+  const handlePointerDown = (e) => {
+    const map = mapRef.current
+    dragRef.current = { x: e.clientX, y: e.clientY, left: map.scrollLeft, top: map.scrollTop }
+    map.setPointerCapture(e.pointerId)
+  }
+
+  const handlePointerMove = (e) => {
+    const drag = dragRef.current
+    if (!drag) return
+    const map = mapRef.current
+    map.scrollLeft = drag.left - (e.clientX - drag.x)
+    map.scrollTop = drag.top - (e.clientY - drag.y)
+  }
+
+  const handlePointerUp = () => {
+    dragRef.current = null
+  }
+
+  return (
+    <dialog ref={dialogRef} className="usage-guide__zoom" aria-labelledby={titleId} onClose={onClose}>
+      <div className="usage-guide__zoom-bar">
+        <h2 id={titleId} className="usage-guide__zoom-title">
+          {title}
+        </h2>
+        <button type="button" className="usage-guide__zoom-close" aria-label="지도 확대 닫기" onClick={onClose}>
+          <CloseIcon className="usage-guide__zoom-close-icon" />
+        </button>
+      </div>
+      <div
+        ref={mapRef}
+        className="usage-guide__zoom-map"
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerCancel={handlePointerUp}
+      >
+        {/* 이미지가 늦게 불러와져도 다 그려진 뒤 다시 가운데로 */}
+        <img src={src} alt={alt} draggable={false} onLoad={centerMap} />
+      </div>
+    </dialog>
+  )
+}
+
 function FacilityContent() {
+  const [zoomOpen, setZoomOpen] = useState(false)
+
   return (
     <>
       <div className="usage-guide__image usage-guide__image--facility">
-        <img src={image04} alt="국립대전현충원 시설 안내도" />
+        <img src={image04} alt="국립대전현충원 경내 안내 지도 (아래 '지도확대'로 크게 볼 수 있음)" />
+      </div>
+
+      {/* 지도확대 — Figma「모바일(360px-)메뉴이용05」(972:7838) 이미지 아래 오른쪽 버튼 */}
+      <div className="usage-guide__facility-zoom">
+        <ZoomButton onClick={() => setZoomOpen(true)} />
       </div>
 
       <section className="usage-guide__section" aria-labelledby="usage-guide-hours">
@@ -98,52 +183,22 @@ function FacilityContent() {
           ))}
         </div>
       </section>
+
+      {/* 모바일_지도확대시화면 (972:2998) — 경내 안내 지도, 드래그로 이동, X 버튼으로 닫기 */}
+      <MapZoomDialog
+        open={zoomOpen}
+        onClose={() => setZoomOpen(false)}
+        title="경내 안내 지도"
+        titleId="usage-guide-facility-zoom-title"
+        src={image04}
+        alt="국립대전현충원 경내 안내 지도 확대"
+      />
     </>
   )
 }
 
 function BusContent() {
-  const dialogRef = useRef(null)
-  const mapRef = useRef(null)
-  const dragRef = useRef(null)
   const [zoomOpen, setZoomOpen] = useState(false)
-
-  /* 지도를 가운데로 — 지도 영역을 가로·세로 가운데까지 스크롤 */
-  const centerMap = () => {
-    const map = mapRef.current
-    if (!map) return
-    map.scrollLeft = (map.scrollWidth - map.clientWidth) / 2
-    map.scrollTop = (map.scrollHeight - map.clientHeight) / 2
-  }
-
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) return
-    if (zoomOpen && !dialog.open) {
-      dialog.showModal()
-      centerMap()
-    }
-    if (!zoomOpen && dialog.open) dialog.close()
-  }, [zoomOpen])
-
-  /* 지도 끌어서 이동 — 마우스(클릭)·손가락(터치) 모두 같은 방식 */
-  const handlePointerDown = (e) => {
-    const map = mapRef.current
-    dragRef.current = { x: e.clientX, y: e.clientY, left: map.scrollLeft, top: map.scrollTop }
-    map.setPointerCapture(e.pointerId)
-  }
-
-  const handlePointerMove = (e) => {
-    const drag = dragRef.current
-    if (!drag) return
-    const map = mapRef.current
-    map.scrollLeft = drag.left - (e.clientX - drag.x)
-    map.scrollTop = drag.top - (e.clientY - drag.y)
-  }
-
-  const handlePointerUp = () => {
-    dragRef.current = null
-  }
 
   return (
     <>
@@ -154,15 +209,7 @@ function BusContent() {
       {/* 이용안내 + 지도확대 */}
       <div className="usage-guide__bus-head">
         <h2 className="usage-guide__heading">이용안내</h2>
-        <button
-          type="button"
-          className="usage-guide__zoom-button"
-          aria-haspopup="dialog"
-          onClick={() => setZoomOpen(true)}
-        >
-          <ImageZoomIcon />
-          <span className="usage-guide__zoom-label">지도확대</span>
-        </button>
+        <ZoomButton onClick={() => setZoomOpen(true)} />
       </div>
       <ul className="usage-guide__bullets">
         {BUS_INFO.map((item) => (
@@ -187,33 +234,21 @@ function BusContent() {
       </ul>
 
       {/* 모바일_버스운행_지도확대 — 화면 전체 확대 보기, 지도는 손가락으로 밀어서 이동 */}
-      <dialog ref={dialogRef} className="usage-guide__zoom" aria-labelledby="usage-guide-zoom-title" onClose={() => setZoomOpen(false)}>
-        <div className="usage-guide__zoom-bar">
-          <h2 id="usage-guide-zoom-title" className="usage-guide__zoom-title">
-            버스 운행 안내
-          </h2>
-          <button type="button" className="usage-guide__zoom-close" aria-label="지도 확대 닫기" onClick={() => setZoomOpen(false)}>
-            <CloseIcon className="usage-guide__zoom-close-icon" />
-          </button>
-        </div>
-        <div
-          ref={mapRef}
-          className="usage-guide__zoom-map"
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-        >
-          {/* 이미지가 늦게 불러와져도 다 그려진 뒤 다시 가운데로 */}
-          <img src={busRouteMap} alt="보훈모시미 셔틀버스 노선도 확대" draggable={false} onLoad={centerMap} />
-        </div>
-      </dialog>
+      <MapZoomDialog
+        open={zoomOpen}
+        onClose={() => setZoomOpen(false)}
+        title="버스 운행 안내"
+        titleId="usage-guide-zoom-title"
+        src={busRouteMap}
+        alt="보훈모시미 셔틀버스 노선도 확대"
+      />
     </>
   )
 }
 
 /**
  * UsageGuide — Figma「모바일_시설/이용」(334:4006) · 「모바일_버스운행」(334:4396) · 「모바일_버스운행_지도확대」(334:4262)
+ *   + 와이어프레임 1차_완성본「모바일(360px-)메뉴이용05」(972:7838) · 「지도확대시화면」(972:2998): 시설/이용 탭 지도확대 추가
  * 주소: /guide (이용 및 시설 안내) · /guide/bus (버스운행)
  */
 function UsageGuide() {
